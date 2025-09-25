@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 33% 97%;
+    --foreground: 16 15% 20%;
+
+    --card: 36 33% 97%;
+    --card-foreground: 16 15% 20%;
+
+    --popover: 36 33% 97%;
+    --popover-foreground: 16 15% 20%;
+
+    --primary: 0 60% 40%;
+    --primary-foreground: 36 33% 97%;
+
+    --secondary: 30 42% 45%;
+    --secondary-foreground: 36 33% 97%;
+
+    --muted: 36 20% 92%;
+    --muted-foreground: 16 10% 40%;
+
+    --accent: 43 74% 49%;
+    --accent-foreground: 16 15% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 36 33% 97%;
+
+    --border: 16 10% 85%;
+    --input: 16 10% 85%;
+    --ring: 16 15% 20%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 36 33% 97%;
+    --sidebar-foreground: 16 15% 20%;
+    --sidebar-primary: 0 60% 40%;
+    --sidebar-primary-foreground: 36 33% 97%;
+    --sidebar-accent: 36 20% 92%;
+    --sidebar-accent-foreground: 16 15% 20%;
+    --sidebar-border: 16 10% 85%;
+    --sidebar-ring: 43 74% 49%;
+  }
+
+  .dark {
+    --background: 16 15% 12%;
+    --foreground: 36 10% 90%;
+
+    --card: 16 15% 12%;
+    --card-foreground: 36 10% 90%;
+
+    --popover: 16 15% 12%;
+    --popover-foreground: 36 10% 90%;
+
+    --primary: 0 50% 45%;
+    --primary-foreground: 36 10% 90%;
+
+    --secondary: 30 35% 35%;
+    --secondary-foreground: 36 10% 90%;
+
+    --muted: 16 15% 20%;
+    --muted-foreground: 36 10% 70%;
+
+    --accent: 43 60% 42%;
+    --accent-foreground: 36 10% 90%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 36 10% 90%;
+
+    --border: 16 15% 25%;
+    --input: 16 15% 25%;
+    --ring: 36 10% 70%;
+
+    --sidebar-background: 16 15% 12%;
+    --sidebar-foreground: 36 10% 90%;
+    --sidebar-primary: 0 50% 45%;
+    --sidebar-primary-foreground: 36 10% 90%;
+    --sidebar-accent: 16 15% 20%;
+    --sidebar-accent-foreground: 36 10% 90%;
+    --sidebar-border: 16 15% 25%;
+    --sidebar-ring: 43 60% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Ethiopian-inspired color themes */
+  .ethiopia-gradient {
+    @apply bg-gradient-to-r from-ethiopia-primary via-ethiopia-secondary to-ethiopia-accent;
+  }
+}
+
+/* Map-specific styles */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.map-marker {
+  transition: all 0.2s ease;
+}
+
+.map-marker:hover {
+  transform: scale(1.2);
+}
+
+/* Enhanced responsive styles */
+@media (max-width: 640px) {
+  .container {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+
+/* Mode-specific transitions */
+.mode-transition {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Ethiopian-inspired button styles */
+.btn-ethiopia {
+  @apply bg-ethiopia-primary text-white hover:bg-ethiopia-primary/90 transition-colors;
+}
+
+/* Badge transitions */
+.badge-transition {
+  transition: all 0.2s ease;
+}
+
+/* Custom scrollbar for Ethiopian feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-secondary rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary;
+}
+
+/* Landing page specific animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in-up 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced card hover effects for landing page */
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px -10px rgba(165, 42, 42, 0.15);
+}
+
+/* Hero section gradient animation */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.hero-gradient {
+  background: linear-gradient(-45deg, var(--ethiopia-primary), var(--ethiopia-secondary), var(--ethiopia-accent));
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+/* Button pulse effect */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(165, 42, 42, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(165, 42, 42, 0);
+  }
+}
+
+.btn-pulse {
+  animation: pulse-glow 2s infinite;
+}
